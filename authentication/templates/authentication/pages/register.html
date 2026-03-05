@@ -1,0 +1,31 @@
+<!-- prettier-ignore -->
+{% extends 'app/base.html' %}
+<!-- Carga etiquetas de Bootstrap -->
+{% load django_bootstrap5 %}
+
+<!-- prettier-ignore -->
+{% block title %}Registro{% endblock %} 
+
+{% block header %} 
+{% include "./../../app/layouts/navbar.html" %}
+<h2 class="my-5 text-center">Crear usuario</h2>
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block main %}
+{% bootstrap_messages %}
+{% comment %} {% include "./../components/form.html" %} {% endcomment %}
+<form method="POST" action="{% url 'authentication:register' %}">
+  {% csrf_token %}
+  <!-- El formulario renderizado (usando django-bootstrap si lo tienes configurado, o form.as_p) -->
+  {{ form.as_p }}
+
+  <!-- El profesor indicó que el botón dice "Registrarse" -->
+  <button type="submit" class="btn btn-primary">Registrarse</button>
+</form>
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block footer %} 
+{% include "./../../app/layouts/footer.html" %} 
+{% endblock footer %}

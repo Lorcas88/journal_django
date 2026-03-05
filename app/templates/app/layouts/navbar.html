@@ -15,6 +15,7 @@
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- El inicio siempre es público -->
           <li class="nav-item">
             <a class="nav-link{% if request.resolver_match.view_name == 'app:index' %} active{% endif %}"
               {% if request.resolver_match.view_name == 'app:index' %}aria-current="page"{% endif %}
@@ -22,6 +23,9 @@
               Inicio
             </a>
           </li>
+
+          <!-- Ocultar enlaces internos a usuarios anónimos -->
+          {% comment %} {% if user.is_authenticated %} {% endcomment %}
           <li class="nav-item">
             <a class="nav-link{% if request.resolver_match.view_name == 'app:list' %} active{% endif %}"
               {% if request.resolver_match.view_name == 'app:list' %}aria-current="page"{% endif %}
@@ -43,19 +47,31 @@
               Crear
             </a>
           </li>
+          {% comment %} {% endif %} {% endcomment %}
         </ul>
 
+        {% if user.is_authenticated %}
         <form class="d-flex me-4" role="search">
           <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
           <button class="btn btn-outline-success" type="submit">Search</button>
         </form>
+        {% endif %}
 
+        <!-- Lógica de Autenticación para los Botones -->
         <div class="text-end">
-          <button type="button" class="btn btn-outline-light me-2">
-            Login
-          </button>
-          <button type="button" class="btn btn-warning">Sign-up</button>
+          {% if not user.is_authenticated %}
+          <!-- Enlaces a la nueva aplicación 'authentication' -->
+            <a href="{% url 'authentication:login' %}" class="btn btn-outline-light me-2">Iniciar sesión</a>
+            <a href="{% url 'authentication:register' %}" class="btn btn-warning">Registro</a>
+          {% else %}
+            <!-- Botón de Cerrar Sesión convertido a formulario POST -->
+            <form action="{% url 'authentication:logout' %}" method="POST" class="m-0">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-secondary">Cerrar sesión</button>
+            </form>
+          {% endif %}
         </div>
+
       </div>
     </div>
   </nav>

@@ -3,16 +3,16 @@
 {% load django_bootstrap5 %}
 
 <!-- prettier-ignore -->
-{% block title %}Inicio - Blog{% endblock title %}
+{% block title %}Detalle artículo{% endblock title %}
 
 {% block header %} 
 {% include "./../layouts/navbar.html" %}
-<h1 class="my-5 text-center">index</h1>
+<h1 class="my-5 text-center">Detalle artículo</h1>
 {% endblock header%}
 
 <!-- prettier-ignore -->
 {% block main %}
-{% include "./../components/post.html" %}
+{% include "./../components/article.html" %}
 {% endblock main %}
 
 <!-- prettier-ignore -->

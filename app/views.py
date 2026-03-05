@@ -5,7 +5,7 @@ from django.urls import reverse
 from django.contrib import messages
 
 from .models import Article
-from .forms import SetPostForm, GetPostForm
+from .forms import SetArticleForm, GetArticleForm
 
 # Create your views here.
 def index(request):
@@ -19,15 +19,15 @@ def list(request):
     context = {'articles': articles} # Diccionario de contexto para enviar al HTML [37]
     return render(request, 'app/pages/list.html', context) # Renderiza la plantilla
 
-# Vista de detalle para un post específico [38]
-def detail(request, post_pk):
-    # Obtiene el post usando su Primary Key (pk), si no existe lanza un error 404 [38, 40]
-    post = get_object_or_404(Article, pk=post_pk) 
-    context = {'post': post}
+# Vista de detalle para un article específico [38]
+def detail(request, article_pk):
+    # Obtiene el article usando su Primary Key (pk), si no existe lanza un error 404 [38, 40]
+    article = get_object_or_404(Article, pk=article_pk) 
+    context = {'article': article}
     return render(request, 'app/pages/detail.html', context)
 
 def read(request):
-    form = GetPostForm(request.GET)
+    form = GetArticleForm(request.GET)
     articles = Article.objects.all()
     if form.is_valid():
         data = form.cleaned_data
@@ -56,7 +56,7 @@ def read(request):
 def create(request):
     if request.method == 'POST':
         # Si el usuario envió el formulario
-        form = SetPostForm(request.POST)
+        form = SetArticleForm(request.POST)
         if form.is_valid():
             form.save() # Guarda en la base de datos
             messages.success(request, 'El artículo ha sido publicado exitosamente.')
@@ -65,29 +65,38 @@ def create(request):
             messages.error(request, 'Los datos ingresados no cumplen con los requisitos.')
     else:
         # Si el usuario solo está viendo la página (GET)
-        form = SetPostForm()
+        form = SetArticleForm()
         
     return render(request, 'app/pages/create.html', {'form': form})
 
-def update(request, post_pk):
-    article = get_object_or_404(Article, pk=post_pk)
+def update(request, article_pk):
+    article = get_object_or_404(Article, pk=article_pk)
 
     if request.method == "POST":
-        form = SetPostForm(request.POST, instance=article)
+        form = SetArticleForm(request.POST, instance=article)
         if form.is_valid():
-            post = form.save()
+            article = form.save()
             messages.success(request, "El artículo ha sido editado exitosamente")
-            # view_url = "journal:detail"
-            # context_url = {"post_pk": post.pk}
-            return redirect(reverse('app:detalle', kwargs={'post_pk': article.pk}))
+            view_url = "app:detail"
+            context_url = {"article_pk": article_pk}
+            url = reverse(view_url, kwargs=context_url)
+            return redirect(url)
         else:
             messages.error(request, "Los datos ingresados no cumplen con los requisitos de formato.")
     else:
         # 4. Método GET: Cargar datos de la base de datos
-        form = GetPostForm(request.GET)
+        form = SetArticleForm(instance = article)
     
     context = {'form': form, 'article': article}
-    return render(request, 'journal/pages/update.html', context)
+    return render(request, 'app/pages/update.html', context)
 
-def delete(request, post_pk):
-    post = get_object_or_404(Article, pk=post_pk)
+def delete(request, article_pk):
+    article = get_object_or_404(Article, pk=article_pk)
+    
+    if request.method == 'POST':
+        article.delete()
+        messages.success(request, "El artículo ha sido eliminado exitosamente.")
+        return redirect(reverse('app:list'))
+        
+    context = {'article': article}
+    return render(request, 'app/pages/delete.html', context)

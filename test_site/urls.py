@@ -20,5 +20,6 @@ from django.urls import include, path
 # from 
 urlpatterns = [
     path('', include('app.urls')), # Incluye las rutas de tu app
+    path('auth/', include('authentication.urls')),
     path('admin/', admin.site.urls), # Deriva las peticiones al urls.py de la app
 ]

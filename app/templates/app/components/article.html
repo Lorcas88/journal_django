@@ -1,0 +1,12 @@
+{% load django_bootstrap5 %}
+
+<div class="col-md-8 mx-auto">
+  {% bootstrap_messages %}
+  <h1 class="pb-4 mb-4 fst-italic border-bottom">{{article.title}}</h1>
+  <section class="blog-post">
+    <p class="blog-post-meta">{{ article.created_at }}</p>
+    <p>{{ article.body }}</p>
+    <p><a href="{% url "app:update" article.pk %}">Editar</a></p>
+    <p><a href="{% url 'app:delete' article.pk %}">Eliminar</a></p>
+  </section>
+</div>

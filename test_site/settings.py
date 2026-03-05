@@ -35,6 +35,7 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'app.apps.AppConfig',
+    'authentication',
     'django_bootstrap5',
     'django.contrib.admin',
     'django.contrib.auth',

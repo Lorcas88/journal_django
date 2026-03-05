@@ -1,0 +1,23 @@
+<!-- prettier-ignore -->
+{% extends 'app/base.html' %}
+<!-- Carga etiquetas de Bootstrap -->
+{% load django_bootstrap5 %}
+
+<!-- prettier-ignore -->
+{% block title %}Modificar artículo{% endblock %} 
+
+{% block header %} 
+{% include "./../layouts/navbar.html" %}
+<h1 class="my-5 text-center">Modificar artículo</h1>
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block main %}
+{% bootstrap_messages %}
+{% include "./../components/form.html" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block footer %} 
+{% include "./../layouts/footer.html" %} 
+{% endblock footer %}

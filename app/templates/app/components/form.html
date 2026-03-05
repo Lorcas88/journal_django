@@ -3,18 +3,25 @@
   <!-- prettier-ignore -->
   {% if request.resolver_match.view_name == 'app:read' %}
     <form method="GET">
-  {% elif request.resolver_match.view_name == 'app:create' %}
+  {% elif request.resolver_match.view_name == 'app:create' or request.resolver_match.view_name == 'app:update' or request.resolver_match.view_name == 'app:delete'%}
     <form method="POST">
       {% csrf_token %}
   {% endif %}
       <!-- Token de seguridad obligatorio para formularios POST -->
-      {% bootstrap_form form %}
+      {% if request.resolver_match.view_name != "app:delete" %}
+        {% bootstrap_form form %}
+      {% endif %}
+
       <!-- prettier-ignore -->
       {% if request.resolver_match.view_name == 'app:read' %}
         {% bootstrap_button "Buscar" button_type="submit" button_class="btn-primary" %}
         {% bootstrap_button "Limpiar" button_type="link" href="." button_class="btn-info" %}
       {% elif request.resolver_match.view_name == 'app:create' %}
         {% bootstrap_button "Publicar" button_type="submit" button_class="btn-success" %}
+      {% elif request.resolver_match.view_name == 'app:update' %}
+        {% bootstrap_button "Editar" button_type="submit" button_class="btn-warning" %}
+      {% elif request.resolver_match.view_name == 'app:delete' %}
+        {% bootstrap_button "Eliminar" button_type="submit" button_class="btn-danger" %}
       {% endif %}
     </form>
 </div>
