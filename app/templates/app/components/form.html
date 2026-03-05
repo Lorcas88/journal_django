@@ -1,0 +1,20 @@
+{% load django_bootstrap5 %}
+<div class="container col-6">
+  <!-- prettier-ignore -->
+  {% if request.resolver_match.view_name == 'app:read' %}
+    <form method="GET">
+  {% elif request.resolver_match.view_name == 'app:create' %}
+    <form method="POST">
+      {% csrf_token %}
+  {% endif %}
+      <!-- Token de seguridad obligatorio para formularios POST -->
+      {% bootstrap_form form %}
+      <!-- prettier-ignore -->
+      {% if request.resolver_match.view_name == 'app:read' %}
+        {% bootstrap_button "Buscar" button_type="submit" button_class="btn-primary" %}
+        {% bootstrap_button "Limpiar" button_type="link" href="." button_class="btn-info" %}
+      {% elif request.resolver_match.view_name == 'app:create' %}
+        {% bootstrap_button "Publicar" button_type="submit" button_class="btn-success" %}
+      {% endif %}
+    </form>
+</div>

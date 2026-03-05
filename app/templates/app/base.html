@@ -1,0 +1,29 @@
+{% load django_bootstrap5 %}
+<!doctype html>
+<html lang="es" data-bs-theme="dark"> <!-- Tema oscuro de Bootstrap [55] -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% comment %} <link rel="stylesheet" href="{% static "/app/css/styles.css" %}"> {% endcomment %}
+    {% comment %} {% load django_bootstrap5 %} {% endcomment %}
+    {% bootstrap_css %}
+    {% load static %}
+    <title>{% block title %}{% endblock title %}</title>
+  </head>
+  <body>
+    <header>
+      {% block header %}{% endblock header %}
+    </header>
+    {% comment %} {% include 'journal/layouts/navbar.html' %} <!-- Incluye el Navbar dinámicamente [56, 57] --> {% endcomment %}
+
+    <main>
+      {% block main %}{% endblock main %}
+    </main>
+
+    <footer>
+      {% block footer %}{% endblock footer %}
+    </footer>
+
+    {% bootstrap_javascript %}
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "./../base.html" %}
+
+<!-- prettier-ignore -->
+{% comment %} {% load django_bootstrap5 %} {% endcomment %}
+
+{% block title %}List - Blog{% endblock title %}
+
+{% block header %} 
+{% include "./../layouts/navbar.html" %}
+<h1 class="my-5 text-center">list</h1>
+{% endblock header%}
+
+<!-- prettier-ignore -->
+{% block main %}
+<div class="col-6 mx-auto">{% include "./../components/table.html" %}</div>
+{% endblock main %}
+
+<!-- prettier-ignore -->
+{% block footer %} 
+{% include "./../layouts/footer.html" %} 
+{% endblock footer %}

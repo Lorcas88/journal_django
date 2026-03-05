@@ -1,0 +1,23 @@
+<!-- prettier-ignore -->
+{% extends "./../base.html" %} 
+{% load django_bootstrap5 %}
+
+<!-- prettier-ignore -->
+{% block title %}Inicio - Blog{% endblock title %}
+
+{% block header %} 
+{% include "./../layouts/navbar.html" %}
+<h1 class="my-5 text-center">index</h1>
+{% endblock header%}
+
+<!-- prettier-ignore -->
+{% block main %}
+{% include "./../components/post.html" %}
+{% endblock main %}
+
+<!-- prettier-ignore -->
+{% block footer %} 
+{% include "./../layouts/footer.html" %} 
+{% endblock footer %}
+
+{% comment %} {% bootstrap_javascript %} {% endcomment %}

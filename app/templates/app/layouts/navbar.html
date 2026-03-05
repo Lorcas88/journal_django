@@ -1,0 +1,62 @@
+<header class="p-3 text-bg-dark">
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="{% url "app:index" %}">Navbar</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.view_name == 'app:index' %} active{% endif %}"
+              {% if request.resolver_match.view_name == 'app:index' %}aria-current="page"{% endif %}
+              href="{% url 'app:index' %}">
+              Inicio
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.view_name == 'app:list' %} active{% endif %}"
+              {% if request.resolver_match.view_name == 'app:list' %}aria-current="page"{% endif %}
+              href="{% url 'app:list' %}">
+              Lista
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.view_name == 'app:read' %} active{% endif %}"
+              {% if request.resolver_match.view_name == 'app:read' %}aria-current="page"{% endif %}
+              href="{% url 'app:read' %}">
+              Buscar
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link{% if request.resolver_match.view_name == 'app:create' %} active{% endif %}"
+              {% if request.resolver_match.view_name == 'app:create' %}aria-current="page"{% endif %}
+              href="{% url 'app:create' %}">
+              Crear
+            </a>
+          </li>
+        </ul>
+
+        <form class="d-flex me-4" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+
+        <div class="text-end">
+          <button type="button" class="btn btn-outline-light me-2">
+            Login
+          </button>
+          <button type="button" class="btn btn-warning">Sign-up</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>

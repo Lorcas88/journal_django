@@ -1,0 +1,24 @@
+<!-- prettier-ignore -->
+{% extends 'app/base.html' %}
+{% load django_bootstrap5 %}
+<!-- Carga etiquetas de Bootstrap -->
+
+<!-- prettier-ignore -->
+{% block title %}Buscar Post{% endblock %} 
+
+{% block header %} 
+{% include "./../layouts/navbar.html" %}
+<h1 class="my-5 text-center">Buscar Post</h1>
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block main %}
+{% bootstrap_messages %}
+{% include "./../components/table.html" %}
+{% include "./../components/form.html" %}
+{% endblock %}
+
+<!-- prettier-ignore -->
+{% block footer %} 
+{% include "./../layouts/footer.html" %} 
+{% endblock footer %}

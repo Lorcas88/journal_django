@@ -1,0 +1,32 @@
+<div class="col-6 mx-auto">
+  {% comment %} {% include "./../components/table.html" %} {% endcomment %}
+
+  <div class="table-responsive small">
+    <h2>Lista de Artículos</h2>
+    <table class="table table-striped table-sm">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Título</th>
+          <th scope="col">Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for post in posts %}
+        <tr>
+          <td>{{ post.pk }}</td>
+          <!-- Enlace dinámico apuntando a la vista detail y pasando el ID del post -->
+          <td>
+            <a href="{% url 'app:detail' post.pk %}">{{ post.title }}</a>
+          </td>
+          <td>{{ post.created_at }}</td>
+        </tr>
+        {% empty %}
+        <tr scope="col">
+          <td colspan="3">No hay artículos disponibles.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
